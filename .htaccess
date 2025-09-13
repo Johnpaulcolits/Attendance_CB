@@ -1,0 +1,10 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Remove .php extension from URL (supports subfolders)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.+)$ $1.php [L]
+
+ErrorDocument 404 /attendance_CB/404.php
